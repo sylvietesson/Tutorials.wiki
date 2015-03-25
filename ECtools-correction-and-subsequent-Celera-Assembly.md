@@ -14,6 +14,7 @@ scripts:
 correct_EC.sh and asm.spec ([link tutorial](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
 
 programs:
+
 python, ectool package including partition.py, fasta_to_fastq, runCA
 
 ### Step1: split LR.fasta into several smaller files 
