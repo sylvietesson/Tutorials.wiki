@@ -37,10 +37,12 @@ Attention: for disk space reasons compress the generated output and temp folders
 ### Step 3: Celera Assembly
 To assemble your corrected reads you need:
 - to convert FASTQ in fragment FRG file 
+
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads corrected_LR.fq > corrected_LR.frg
 
 - to download the open source asm.spec. To check the options available for asm.spec also look at runCA -h
 - to run the correction
+
         runCA -d directory_name -p prefix_name -s asm.spec corrected_LR.frg > output_name.out
 
 Note: The output file is a .qc located in folder_name/9-terminator/prefix_name.qc
