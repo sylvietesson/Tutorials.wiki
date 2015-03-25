@@ -20,11 +20,11 @@ python, ectool package including partition.py, fasta_to_fastq, runCA
 Example for each LR.fasta generate folder (000x) of 500 files (p0xxx) containing 20 LR sequences each
 - on DNA server:
 
-       python /usr/local/ectools-0.1/partition.py 20 500 LR.fasta
+         python /usr/local/ectools-0.1/partition.py 20 500 LR.fasta
 
 - on ALBIORIX server:
 
-       python /state/partition1/home/local/bin/ectools/partition.py 20 500 LR.fasta
+         python /state/partition1/home/local/bin/ectools/partition.py 20 500 LR.fasta
 
 
 And more text, followed by a ling to Simons [code.](https://github.com/StenbergSimon/CNV_pipe/blob/master/cnv_caller.py) 
