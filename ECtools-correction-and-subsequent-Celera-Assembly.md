@@ -11,7 +11,7 @@ input files:
 LR.fasta and SR.fasta
 
 scripts: 	
-correct_EC.sh and asm.spec ([link to configuration file](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
+correct_EC.sh (link THOMAS) and asm.spec ([link to configuration file to run assembly](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
 
 programs:
 python, ectool package including partition.py, fasta_to_fastq, runCA
@@ -56,12 +56,16 @@ Note: if you use several LR.fasta concatenate also the correctedfasta_xx.fa
 Attention: for disk space reasons compress your folders
 
 ### Step 4: Celera Assembly
-To assemble your reads you need to convert your fasta file in fastq file and then in fragment file (file.frg)
+To assemble your corrected reads you need:
+- to convert your fasta file in fastq file and then in fragment file (file.frg)
 
         fasta_to_fastq correctedEC_all.fa > correctedEC_all_fa.fastq
 
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads correctedEC_all_fa.fastq > correctedEC_all_fa_fq.frg
 
-# Assemble using Celera, you need to download the open source asm.spec. The output file is a .qc on folder_name/9-terminator/prefix_name.qc
-runCA -p prefix_name -d folder_name -s asm.spec correctedEC_all_fa_fq.frg > output_name.out
-And more text, followed by a ling to Simons [code.](https://github.com/StenbergSimon/CNV_pipe/blob/master/cnv_caller.py) 
+- to download the open source asm.spec. To check the options available for asm.spec also look at runCA -h
+- to run the correction
+
+        runCA -p prefix_name -d folder_name -s asm.spec correctedEC_all_fa_fq.frg > output_name.out
+
+Note: The output file is a .qc file located in the generated folder_name/9-terminator/prefix_name.qc
