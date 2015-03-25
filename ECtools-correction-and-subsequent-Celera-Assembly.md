@@ -68,4 +68,5 @@ To assemble your corrected reads you need:
 
         runCA -p prefix_name -d folder_name -s asm.spec correctedEC_all_fa_fq.frg > output_name.out
 
-Note: The output file is a .qc file located in the generated folder_name/9-terminator/prefix_name.qc
+Note: 
+The output file is a .qc file located in the generated folder_name/9-terminator/prefix_name.qc
