@@ -1,16 +1,18 @@
 LSC and ECtools are two correction tools used to corrected long reads (LR) with short reads / unitigs (SR).
 See tutorial LSC and ECtools correction and subsequent Celera Assembly.
 
-### Step 1: identify and extract ECtools un-corrected LR sequences
-1: identify the identifiers of the sequences corrected by ECtools in LR.fasta
+### Step 1: identify and extract ECtools un-corrected LR reads
+1: identify the identifiers of the reads corrected by ECtools in LR.fasta
 
         ./getUncorrected.pl ../LR.fasta > identifiers.txt
+
+link to ./getUncorrected.pl (TOMAS)
 
 2: create a database from LR.fasta
 
          makeblastdb -in LR.fasta -dbtype nucl -out LR -parse_seqids
 
-3: discard corrected LR sequences and maintain only the uncorrected ones
+3: discard corrected LR reads and maintain only the uncorrected ones
 
          blastdbcmd -db LR -entry_batch identifiers.txt -out uncorrECtools.fa
 
