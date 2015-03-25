@@ -2,10 +2,11 @@ pacBioToCA tools is a correction technique that use short reads (SR) from Illumi
 
 pacBioToCA package comprise fastqToCA, pacBiotoCA and runCA program that are installed on dna.lundberg.gu.se server.
 
-input:
+input files:
 LR.fastq, SR_library_forward.fastq, SR_library_reverse.fastq
 
 scripts:
+
 pacbio.spec (configuration file for error correction), asm.spec ([link](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA) to configuration file for assembly)
 
 programs:
