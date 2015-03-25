@@ -45,25 +45,30 @@ Note: if the coverage model fail to converge use:
 ### Step 2: convert fastq file into fragment file
         fastqToCA -libraryname library_name -technology illumina -insertsize length standard_deviation -type sanger -innie -mates SR_library_forward.fastq,SR_library_reverse.fastq > SR.frg
 
-# Step 3: correct LR using SR library
-pacBioToCA -length minimum_length_LR -partitions number_partitions_for_consensus -l library_name -t number_threads -s pacbio.spec -fastq LR.fastq SR.frg > run.out 
+### Step 3: correct LR using SR library
+        pacBioToCA -length minimum_length_LR -partitions number_partitions_for_consensus -l library_name -t number_threads -s pacbio.spec -fastq LR.fastq SR.frg > run.out 
+For e.g. -length 500 -partitions 200 (default)
 
-Note: for e.g. -length 500 -partitions 200 (default)
-Note: run.out 2>&1 # write all error message in the output file
-Note: to improve the result each LR and SR libraries need to be treated independently and run in parallel (script).
+Note: write all error messages in the run.out, add 2>&1 after run.out 
+
+To improve the correction efficiency each LR and SR libraries need to be treated independently and run in parallel.
 - write a script where you concatenate the output result for .fasta and .qual
-cat temp_folder*/corrected.fasta > LR_corrected.fasta
-cat temp_folder*/corrected.qual > LR_corrected.qual
-- generate a fastq file
-trimFastqByQVWindow LR_corrected.fasta LR_corrected.qual trimmedQV.fasta trimmedQV.qual quality_thresold > trimmedQV.fastq
-e.g. quality threshold: 29.5
-# Step 4: Convert fastq in frg file
-fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads LR_corrected.fastq > LR_corrected.frg
-or
-fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads trimmedQV.fastq > trimmedQV.frg
 
-# Step 5: Run Celera Assembler. The output file is a .qc on folder_name/9-terminator/prefix_name.qc
-runCA -p prefix_name -d folder_name -s asm.spec LR_corrected.frg > output_name.out
+        cat temp_folder*/corrected.fasta > LR_corrected.fasta
+        cat temp_folder*/corrected.qual > LR_corrected.qual
+
+- generate a fastq file
+        trimFastqByQVWindow LR_corrected.fasta LR_corrected.qual trimmedQV.fasta trimmedQV.qual quality_thresold > trimmedQV.fastq
+e.g. quality threshold: 29.5
+
+### Step 4: Convert fastq in fragment file (.frg)
+        fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads LR_corrected.fastq > LR_corrected.frg
+or 
+        fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads trimmedQV.fastq > trimmedQV.frg
+
+# Step 5: Run Celera Assembler. 
+        runCA -p prefix_name -d folder_name -s asm.spec LR_corrected.frg > output_name.out
+The output file is a .qc located in folder_name/9-terminator/prefix_name.qc
 
 Note: Assembly on a certain coverage and certain length (SIMON STENBERG script)
 - estimate the coverage wanted and the longest contig length from this coverage
