@@ -53,7 +53,15 @@ Note: if you use several LR.fasta concatenate also the correctedfasta_xx.fa
 
         cat correctedEC_*.fa > correctedEC_all.fa
 
-Attention: for disk space reasons compress your files
+Attention: for disk space reasons compress your folders
 
+### Step 4: Celera Assembly
+To assemble your reads you need to convert your fasta file in fastq file and then in fragment file (file.frg)
 
+        fasta_to_fastq correctedEC_all.fa > correctedEC_all_fa.fastq
+
+        fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads correctedEC_all_fa.fastq > correctedEC_all_fa_fq.frg
+
+# Assemble using Celera, you need to download the open source asm.spec. The output file is a .qc on folder_name/9-terminator/prefix_name.qc
+runCA -p prefix_name -d folder_name -s asm.spec correctedEC_all_fa_fq.frg > output_name.out
 And more text, followed by a ling to Simons [code.](https://github.com/StenbergSimon/CNV_pipe/blob/master/cnv_caller.py) 
