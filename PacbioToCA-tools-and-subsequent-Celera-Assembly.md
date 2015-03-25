@@ -61,17 +61,20 @@ To improve the correction efficiency each LR and SR libraries need to be treated
         trimFastqByQVWindow LR_corrected.fasta LR_corrected.qual trimmedQV.fasta trimmedQV.qual quality_thresold > trimmedQV.fastq
 e.g. quality threshold: 29.5
 
-### Step 4: Convert fastq in fragment file (.frg)
+### Step 4: convert fastq in fragment file
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads LR_corrected.fastq > LR_corrected.frg
 or 
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads trimmedQV.fastq > trimmedQV.frg
 
-# Step 5: Run Celera Assembler. 
+### Step 5: run Celera Assembler
         runCA -p prefix_name -d folder_name -s asm.spec LR_corrected.frg > output_name.out
 The output file is a .qc located in folder_name/9-terminator/prefix_name.qc
 
-Note: Assembly on a certain coverage and certain length (SIMON STENBERG script)
-- estimate the coverage wanted and the longest contig length from this coverage
-gatekeeper -T -F -o asm.gkpStore trimmedQV.frg	# create a gatekeeper store
-gatekeeper -dumpfrg -longestlength library n_base-pair-length asm.gkpStore > cov.frg 
-runCA -p prefix_name -d directory_name -s asm.spec cov.frg > output_name.out
+Note: Assembly can be perform on a subset dataset selected for a certain coverage and a certain length 
+(link script Simon Stenberg). After estimation of the coverage desired, calculate the length of the contig having this coverage
+- create a gatekeeper store
+        gatekeeper -T -F -o asm.gkpStore trimmedQV.frg
+- select a subset of the dataset
+        gatekeeper -dumpfrg -longestlength library n_base-pair-length asm.gkpStore > cov.frg
+- run the assembly 
+        runCA -p prefix_name -d directory_name -s asm.spec cov.frg > output_name.out
