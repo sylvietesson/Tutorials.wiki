@@ -11,7 +11,7 @@ input files:
 LR.fasta and SR.fasta
 
 scripts: 	
-correct_EC.sh (link THOMAS) and asm.spec ([link to configuration file to run assembly](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
+correct_EC.sh (link TOMAS) and asm.spec ([link to configuration file to run assembly](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
 
 programs:
 python, ectool package including partition.py, fasta_to_fastq, runCA
