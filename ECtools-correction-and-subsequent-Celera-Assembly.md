@@ -9,10 +9,14 @@ location of the package:
 
 input files: 	
 LR.fasta and SR.fasta
+
 scripts: 	
 correct_EC.sh and asm.spec ([link tutorial](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
+
 programs: 
 python, ectool package including partition.py, fasta_to_fastq, runCA
+
+# Step1: split LR.fasta into several smaller files 
     Code like this
 
 And more text, followed by a ling to Simons [code.](https://github.com/StenbergSimon/CNV_pipe/blob/master/cnv_caller.py) 
