@@ -46,9 +46,11 @@ If the run is not performed correctly you will received error message in your ho
 
 ### Step3: concatenate corrected files
 One corrected file (xx.cor.fa) is generated for each 500 files in each folder (000x)
+
         cat ????/*.cor.fa > correctedEC_xx.fa
 
 Note: if you use several LR.fasta concatenate also the correctedfasta_xx.fa
+
         cat correctedEC_*.fa > correctedEC_all.fa
 
 Attention: for disk space reasons compress your files
