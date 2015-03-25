@@ -7,7 +7,8 @@ location of the package:
 - on ALBIORIX server:    /state/partition1/home/local/bin/ectools/ 
 
 
-input files: 	LR.fasta and SR.fasta
+input files: 	
+LR.fasta and SR.fasta
 scripts: 	correct_EC.sh and asm.spec ([link tutorial](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
 programs: python, ectool package including partition.py, fasta_to_fastq, runCA
     Code like this
