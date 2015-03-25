@@ -28,7 +28,7 @@ bowtie2_options = --end-to-end -k 8 -f -L 15 --mp 1,1 --np 1 --rdg 0,1 --rfg 0,1
         runLSC.py run.cfg
 
 Note: Three files will be generated in the output_foldername:
-- full_LR.fa 		= LR sequence including non corrected section and corrected sections by SR
+- full_LR.fa 		= LR sequence with sections non-corrected and corrected by SR
 - corrected_LR.fa 	= section of LR corrected by SR
 - uncorrected_LR.fa	= section of LR corrected by SR before the correction occurs
 
