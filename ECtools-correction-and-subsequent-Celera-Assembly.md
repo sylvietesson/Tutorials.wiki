@@ -19,8 +19,11 @@ python, ectool package including partition.py, fasta_to_fastq, runCA
 ### Step1: split LR.fasta into several smaller files 
 Example for each LR.fasta generate folder (000x) of 500 files (p0xxx) containing 20 LR sequences each
 - on DNA server:
+
           python /usr/local/ectools-0.1/partition.py 20 500 LR.fasta
+
 - on ALBIORIX server:
+
           python /state/partition1/home/local/bin/ectools/partition.py 20 500 LR.fasta
 
 
