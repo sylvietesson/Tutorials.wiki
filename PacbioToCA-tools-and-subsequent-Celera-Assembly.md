@@ -71,7 +71,7 @@ or
 The output file is a .qc located in folder_name/9-terminator/prefix_name.qc
 
 Note: Assembly can be perform on a subset dataset selected for a certain coverage and a certain length 
-(link script Simon Stenberg). After estimation of the coverage desired, calculate the length of the contig having this coverage
+(link script Simon Stenberg). After estimation of the coverage desired, calculate the minimum length of the contig having this coverage.
 - create a gatekeeper store
 
         gatekeeper -T -F -o asm.gkpStore trimmedQV.frg
