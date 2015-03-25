@@ -26,7 +26,7 @@ Example for each LR.fasta generate folder (000x) of 500 files (p0xxx) containing
 
         python /state/partition1/home/local/bin/ectools/partition.py 20 500 LR.fasta
 
-### Step 2:correct LR using SR
+### Step 2: correct LR using SR
 The script correct_EC.sh is used (link). It should be located in your working directory.
 It calls for python scripts: pb_correct.py and pre_delta_filter.py. 
 Several options are available: for e.g. size of the smallest alignment allowed, Minimum read length to output after splitting/trimming and Number of bases without a match after which nucmer breaks the alignment.
@@ -44,7 +44,8 @@ change the path to the unitigs SR.fasta and to python (e.g. on Albiorix: /usr/lo
 Attention: 
 If the run is not performed correctly you will received error message in your home and the following files will be created: correct_EC.sh.o*. Delete them before restarting the analysis.
 
-### Step3: concatenate the output files generated in each folder (000x)
+### Step3: concatenate corrected files
+One corrected file (xx.cor.fa) is generated for each 500 files in each folder (000x)
         cat ????/*.cor.fa > correctedEC_xx.fa
 
 Note: if you use several LR.fasta concatenate also the correctedfasta_xx.fa
