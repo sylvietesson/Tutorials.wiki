@@ -2,13 +2,13 @@ pacBioToCA tools is a correction technique that use short reads (SR) from Illumi
 
 pacBioToCA package comprise fastqToCA, pacBiotoCA and runCA program that are installed on dna.lundberg.gu.se server.
 
-input: 
+input:
 LR.fastq, SR_library_forward.fastq, SR_library_reverse.fastq
 
-scripts: 
+scripts:
 pacbio.spec (configuration file for error correction), asm.spec ([link](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA) to configuration file for assembly)
 
-programs: 
+programs:
 fastqToCA, pacBioToCA, runCA
 
 ### Step 1: Estimate the insert size and the standard deviation of SR libraries after trimming 
@@ -32,6 +32,7 @@ Note: if the coverage model fail to converge use:
         sga-preqc-report.py -o preqc_report --png SR_Pair_preprocess.preqc
 
 - calculate the mean and standard deviation of the insert length
+
         cat SR_Pair_preprocess.preqc |perl -e '$start = 0; while (<>) {  if (/FragmentSize/) { $start = 1 }  elsif (/Kmer/) { exit } if ($start) { print; }   }' > t
         grep "[1-90]" t | tr -d ' '| tr -d ',' > t.num
         grep "[1-90]" t | tr -d ' '| tr -d ','| sort -k1 -n > t.num.sort
