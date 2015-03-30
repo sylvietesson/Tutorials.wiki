@@ -71,13 +71,4 @@ or
 The output file is a .qc located in folder_name/9-terminator/prefix_name.qc
 
 Note: Assembly can be perform on a subset dataset selected for a certain coverage and a certain length 
-(link script Simon Stenberg). After estimation of the coverage desired, calculate the minimum length of the contig having this coverage.
-- create a gatekeeper store
-
-        gatekeeper -T -F -o asm.gkpStore trimmedQV.frg
-- select a subset of the dataset
-
-        gatekeeper -dumpfrg -longestlength library n_base-pair-length asm.gkpStore > cov.frg
-- run the assembly 
-
-        runCA -p prefix_name -d directory_name -s asm.spec cov.frg > output_name.out
+([link](http://wgs-assembler.sourceforge.net/wiki/index.php/PBcR#Assembly_of_Corrected_Sequences)).
