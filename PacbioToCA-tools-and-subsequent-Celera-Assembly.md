@@ -58,7 +58,9 @@ To improve the correction efficiency each LR and SR libraries need to be treated
         cat temp_folder*/corrected.qual > LR_corrected.qual
 
 - generate a fastq file
+
         trimFastqByQVWindow LR_corrected.fasta LR_corrected.qual trimmedQV.fasta trimmedQV.qual quality_thresold > trimmedQV.fastq
+
 e.g. quality threshold: 29.5
 
 ### Step 4: convert fastq in fragment file
