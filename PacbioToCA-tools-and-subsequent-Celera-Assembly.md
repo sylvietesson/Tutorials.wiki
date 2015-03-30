@@ -65,12 +65,13 @@ e.g. quality threshold: 29.5
 
 ### Step 4: convert fastq in fragment file
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads LR_corrected.fastq > LR_corrected.frg
-or 
+or
+
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads trimmedQV.fastq > trimmedQV.frg
 
 ### Step 5: run Celera Assembler
         runCA -p prefix_name -d folder_name -s asm.spec LR_corrected.frg > output_name.out
 The output file is a .qc located in folder_name/9-terminator/prefix_name.qc
 
-Note: Assembly can be perform on a subset dataset selected for a certain coverage and a certain length 
+Note: Assembly can be performed on a subset dataset selected for a certain coverage and a certain length 
 ([link](http://wgs-assembler.sourceforge.net/wiki/index.php/PBcR#Assembly_of_Corrected_Sequences)).
