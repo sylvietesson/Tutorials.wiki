@@ -1,6 +1,6 @@
 LSC and ECtools are two correction tools used that correct long reads (LR, e.g. pacbio) with either short reads (SR) or unitigs. See also tutorials LSC and ECtools correction and subsequent Celera Assembly.
 
-### Step 1: identify and extract ECtools un-corrected LR reads
+### Step 1: identify and extract uncorrected ECtools LR reads
 1: identify the identifiers of the reads corrected by ECtools in LR.fasta
 
         ./getUncorrected.pl ../LR.fasta > identifiers.txt
@@ -54,9 +54,9 @@ script from Tomas Larsson:
 4: discard the text generated in front of each header e.g. >lcl| using for instance vim
          :%s/>lcl|/>/g
 
-### Step 2: transform a FASTA file in FASTQ file
+### Step 2: transform a FASTA file to FASTQ file
 
          fasta_to_fastq uncorrECtools.fa > uncorrECtools.fq
 
-### Step 3: use the FASTQ file as an input file for LSC correction
+### Step 3: use FASTQ file as an input for LSC correction
 see tutorial LSC correction and subsequent Celera Assembly [link](https://github.com/sylvietesson/Tutorials/wiki/LSC-correction-and-subsequent-Celera-Assembly)
