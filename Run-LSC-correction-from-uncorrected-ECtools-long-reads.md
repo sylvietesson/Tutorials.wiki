@@ -6,6 +6,7 @@ LSC and ECtools are two correction tools used that correct long reads (LR, e.g. 
         ./getUncorrected.pl ../LR.fasta > identifiers.txt
 
 script from Tomas Larsson:
+
         #!/usr/bin/perl
         #Simple script to extract the identifiers of reads that were not corrected by ECtools
         use strict; 
