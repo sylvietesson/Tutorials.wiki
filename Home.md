@@ -3,3 +3,5 @@ Welcome to my Tutorials wiki!
 * [ECTools tutorial](https://github.com/sylvietesson/Tutorials/wiki/ECtools-correction-and-subsequent-Celera-Assembly)
 
 * [LSC tutorial](https://github.com/sylvietesson/Tutorials/wiki/LSC-correction-and-subsequent-Celera-Assembly)
+
+* [pacBioToCa tutorial](https://github.com/sylvietesson/Tutorials/wiki/PacbioToCA-tools-and-subsequent-Celera-Assembly)
