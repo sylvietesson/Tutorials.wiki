@@ -1,38 +1,35 @@
-ECtools is a correction technique using short reads or unitigs (SR) from Illumina library to correct long reads (LR) from for instance pacbio.
+ECtools is a correction technique using for instance unitigs from short read Illumina libraries to correct long reads (LR, e.g. pacbio).
 
 ECtools package is installed on dna.lundberg.gu.se and albiorix.bioenv.gu.se servers.
 
-location of the package:
+location of the package: PATH_to_ectools
 - on DNA server:         /usr/local/ectools-0.1
 - on ALBIORIX server:    /state/partition1/home/local/bin/ectools/ 
 
 
 input files: 	
-LR.fasta and SR.fasta
+LR.fasta and unitigs.fasta
 
 scripts: 	
-correct_EC.sh (link TOMAS) and asm.spec ([link to configuration file to run assembly](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
+correct.sh (copy from /usr/local/ectools-0.1) and asm.spec ([link to configuration file to run assembly](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA))
 
 programs:
-python, ectool package including partition.py, fasta_to_fastq, runCA
+python, nucmer package, ectool package including partition.py, fasta_to_fastq, runCA 
 
 ### Step1: split LR.fasta into several smaller files 
 Example for each LR.fasta generate folder (000x) of 500 files (p0xxx) containing 20 LR sequences each
-- on DNA server:
+on server:
 
-        python /usr/local/ectools-0.1/partition.py 20 500 LR.fasta
+        python /PATH_to_ectools/partition.py 20 500 LR.fasta
 
-- on ALBIORIX server:
 
-        python /state/partition1/home/local/bin/ectools/partition.py 20 500 LR.fasta
-
-### Step 2: correct LR using SR
+### Step 2: correct LR using unitigs
 The script correct_EC.sh is used (link). It should be located in your working directory.
 It calls for python scripts: pb_correct.py and pre_delta_filter.py. 
 Several options are available: for e.g. size of the smallest alignment allowed, Minimum read length to output after splitting/trimming and Number of bases without a match after which nucmer breaks the alignment.
 
 Note: 
-change the path to the unitigs SR.fasta and to python (e.g. on Albiorix: /usr/local/opt/python/bin/python)
+change the path to the unitigs unitigs.fasta and to python (e.g. on Albiorix: /usr/local/opt/python/bin/python)
 
 - on DNA server: change x to the number of folders (000x) created in step1
 
