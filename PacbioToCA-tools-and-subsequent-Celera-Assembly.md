@@ -9,6 +9,7 @@ LR.fastq, SR_library_forward.fastq, SR_library_reverse.fastq
 scripts:
 
 pacbio.spec that is a configuration file for error correction [link](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA)
+
 asm.spec that is a configuration file for assembly [link](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA)
 
 programs:
