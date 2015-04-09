@@ -4,4 +4,4 @@ Welcome to my Tutorials wiki!
 
 * [LSC tutorial](https://github.com/sylvietesson/Tutorials/wiki/LSC-correction-and-subsequent-Celera-Assembly)
 
-* [pacBioToCa tutorial](https://github.com/sylvietesson/Tutorials/wiki/PacbioToCA-tools-and-subsequent-Celera-Assembly)
+* [pacBioToCA tutorial](https://github.com/sylvietesson/Tutorials/wiki/PacbioToCA-tools-and-subsequent-Celera-Assembly)
