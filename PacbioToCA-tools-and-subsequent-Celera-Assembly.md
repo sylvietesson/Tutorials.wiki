@@ -1,6 +1,6 @@
-pacBioToCA tools is a correction technique that use short reads (SR) from Illumina library to correct long reads (LR) from for instance pacbio.
+pacBioToCA is a correction tool that use short reads (SR) from Illumina libraries to correct long reads (LR, e.g. pacbio).
 
-pacBioToCA package comprise fastqToCA, pacBiotoCA and runCA program that are installed on dna.lundberg.gu.se server.
+pacBioToCA package comprise fastqToCA, pacBiotoCA and runCA programs that are installed on dna.lundberg.gu.se server.
 
 input files:
 
@@ -8,12 +8,12 @@ LR.fastq, SR_library_forward.fastq, SR_library_reverse.fastq
 
 scripts:
 
-pacbio.spec (configuration file for error correction), asm.spec (configuration file for assembly)
-[link](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA)
+pacbio.spec that is a configuration file for error correction [link](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA)
+asm.spec that is a configuration file for assembly [link](https://github.com/PacificBiosciences/Bioinformatics-Training/wiki/pacBioToCA)
 
 programs:
 
-fastqToCA, pacBioToCA, runCA
+python, sga, fastqToCA, pacBioToCA, runCA
 
 ### Step 1: Estimate the insert size and the standard deviation of SR libraries after trimming 
 For instance you can generate a preqc report and calculate the mean and standard deviation out of it
@@ -42,17 +42,17 @@ Note: if the coverage model fail to converge use:
         grep "[1-90]" t | tr -d ' '| tr -d ','| sort -k1 -n > t.num.sort
         perl calc_ave_and_std.pl t.num.sort
 
-### Step 2: convert fastq file into fragment file
+### Step 2: convert FASTQ file into fragment (FRG) file
         fastqToCA -libraryname library_name -technology illumina -insertsize length standard_deviation -type sanger -innie -mates SR_library_forward.fastq,SR_library_reverse.fastq > SR.frg
 
-### Step 3: correct LR using SR library
+### Step 3: correct LR using SR libraries
         pacBioToCA -length minimum_length_LR -partitions number_partitions_for_consensus -l library_name -t number_threads -s pacbio.spec -fastq LR.fastq SR.frg > run.out 
 For e.g. -length 500 -partitions 200 (default)
 
-Note: write all error messages in the run.out, add 2>&1 after run.out 
+Note: to write all error messages in the run.out, add 2>&1 after run.out 
 
-To improve the correction efficiency each LR and SR libraries need to be treated independently and run in parallel.
-- write a script where you concatenate the output result for .fasta and .qual
+Observations: To improve the correction efficiency each LR and SR libraries need to be treated independently and run in parallel.
+- concatenate the .fasta and .qual files
 
         cat temp_folder*/corrected.fasta > LR_corrected.fasta
         cat temp_folder*/corrected.qual > LR_corrected.qual
@@ -61,9 +61,8 @@ To improve the correction efficiency each LR and SR libraries need to be treated
 
         trimFastqByQVWindow LR_corrected.fasta LR_corrected.qual trimmedQV.fasta trimmedQV.qual quality_thresold > trimmedQV.fastq
 
-e.g. quality threshold: 29.5
 
-### Step 4: convert fastq in fragment file
+### Step 4: convert FASTQ in fragment (FRG) file
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads LR_corrected.fastq > LR_corrected.frg
 or
 
