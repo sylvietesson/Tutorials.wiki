@@ -58,7 +58,7 @@ To assemble your corrected reads you need to:
 
         fastqToCA -libraryname library_name -technology pacbio-corrected -type sanger -reads corrected_all_fa.fastq > corrected_all_fa_fq.frg
 
-- download the open source asm.spec. Check the options available for asm.spec look at runCA -h
+- download the open source asm.spec. Check the options available for asm.spec looking at runCA -h
 - run the correction
 
         runCA -p prefix_name -d folder_name -s asm.spec corrected_all_fa_fq.frg > output_name.out
